@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "create-block/connect-four",
+	"version": "0.1.0",
+	"title": "Connect Four",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Example block scaffolded with Create Block tool.",
+	"example": {},
+	"render": "file:./render.php",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Connect Four"
+		},
+		"playerOneName": {
+			"type": "string",
+			"default": "Player 1"
+		},
+		"playerTwoName": {
+			"type": "string",
+			"default": "Player 2"
+		},
+		"playerOneColor": {
+			"type": "string",
+			"default": "#ff0000"
+		},
+		"playerTwoColor": {
+			"type": "string",
+			"default": "#ffff00"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "connect-four",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

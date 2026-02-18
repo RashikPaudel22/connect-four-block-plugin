@@ -1,0 +1,485 @@
+/**
+ * Connect Four - Dark Cyberpunk Theme
+ * Matches the website's aesthetic
+ */
+
+/* ===================================
+   VARIABLES (Matching Website Theme)
+   =================================== */
+:root {
+	--c4-bg: #0a0a0f;
+	--c4-accent: #00ff88;
+	--c4-accent-glow: rgba(0, 255, 136, 0.3);
+	--c4-text: #e4e4e7;
+	--c4-text-dim: #a1a1aa;
+	--c4-border: rgba(255, 255, 255, 0.08);
+	--c4-hover-bg: rgba(255, 255, 255, 0.05);
+	--c4-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	--c4-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+	--c4-font-brand: 'Orbitron', monospace;
+	--c4-font-body: 'Rajdhani', sans-serif;
+}
+
+/* ===================================
+   MAIN CONTAINER
+   =================================== */
+.connect-four-app {
+	max-width: 600px;
+	margin: 3rem auto;
+	padding: 3rem;
+	background: rgba(255, 255, 255, 0.02);
+	border: 1px solid var(--c4-border);
+	border-radius: 20px;
+	box-shadow: var(--c4-shadow), 0 0 40px rgba(0, 255, 136, 0.1);
+	position: relative;
+	overflow: hidden;
+	animation: fadeInUp 0.6s ease-out;
+}
+
+.connect-four-app::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 4px;
+	background: linear-gradient(90deg, var(--c4-accent) 0%, #00d4ff 100%);
+	box-shadow: 0 0 20px var(--c4-accent);
+}
+
+.connect-four-app::after {
+	content: '';
+	position: absolute;
+	top: -50%;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 100%;
+	height: 100%;
+	background: radial-gradient(ellipse at center, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+	pointer-events: none;
+	z-index: 0;
+}
+
+.connect-four-app>* {
+	position: relative;
+	z-index: 1;
+}
+
+/* ===================================
+   TITLE
+   =================================== */
+.connect-four-app h2 {
+	font-family: var(--c4-font-brand);
+	font-size: 2.5rem;
+	font-weight: 900;
+	color: var(--c4-text);
+	text-align: center;
+	margin-bottom: 2rem;
+	text-transform: uppercase;
+	letter-spacing: 3px;
+	position: relative;
+	text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.connect-four-app h2::after {
+	content: '';
+	position: absolute;
+	bottom: -12px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 100px;
+	height: 3px;
+	background: var(--c4-accent);
+	box-shadow: 0 0 16px var(--c4-accent);
+}
+
+/* ===================================
+   GAME INFO
+   =================================== */
+.game-info {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 2rem;
+	padding: 1.5rem;
+	background: rgba(0, 0, 0, 0.3);
+	border: 1px solid var(--c4-border);
+	border-radius: 12px;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.game-info h3 {
+	font-family: var(--c4-font-body);
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--c4-accent);
+	margin: 0;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+	0%,
+	100% {
+		text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+	}
+
+	50% {
+		text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+	}
+}
+
+.game-info button {
+	font-family: var(--c4-font-body);
+	font-size: 1rem;
+	font-weight: 700;
+	padding: 0.75rem 2rem;
+	background: var(--c4-accent);
+	color: #0a0a0f;
+	border: 2px solid var(--c4-accent);
+	border-radius: 8px;
+	cursor: pointer;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	position: relative;
+	overflow: hidden;
+}
+
+.game-info button::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 0;
+	height: 0;
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	transition: width 0.5s ease, height 0.5s ease;
+}
+
+.game-info button:hover::before {
+	width: 200px;
+	height: 200px;
+}
+
+.game-info button:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 24px rgba(0, 255, 136, 0.4);
+}
+
+.game-info button:active {
+	transform: translateY(-1px);
+}
+
+/* ===================================
+   BOARD WRAPPER
+   =================================== */
+.board-wrapper {
+	display: flex;
+	justify-content: center;
+	padding: 1rem;
+}
+
+/* ===================================
+   BOARD
+   =================================== */
+.board {
+	display: grid;
+	grid-template-columns: repeat(7, 70px);
+	grid-template-rows: repeat(6, 70px);
+	gap: 8px;
+	padding: 1.5rem;
+	background: rgba(0, 0, 0, 0.5);
+	border: 2px solid var(--c4-border);
+	border-radius: 16px;
+	box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.5),
+		0 8px 32px rgba(0, 0, 0, 0.4);
+	position: relative;
+}
+
+.board::before {
+	content: '';
+	position: absolute;
+	top: -2px;
+	left: -2px;
+	right: -2px;
+	bottom: -2px;
+	background: linear-gradient(135deg,
+			rgba(0, 255, 136, 0.1) 0%,
+			rgba(0, 212, 255, 0.1) 100%);
+	border-radius: 16px;
+	z-index: -1;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.board:hover::before {
+	opacity: 1;
+}
+
+/* ===================================
+   CELL
+   =================================== */
+.cell {
+	width: 70px;
+	height: 70px;
+	background: rgba(0, 0, 0, 0.6);
+	border: 2px solid var(--c4-border);
+	border-radius: 50%;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.3s ease;
+	position: relative;
+	overflow: hidden;
+}
+
+.cell::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 0;
+	height: 0;
+	background: rgba(0, 255, 136, 0.1);
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	transition: width 0.3s ease, height 0.3s ease;
+}
+
+.cell:hover::before {
+	width: 100%;
+	height: 100%;
+}
+
+.cell:hover {
+	border-color: var(--c4-accent);
+	background: rgba(0, 255, 136, 0.05);
+	transform: scale(1.05);
+	box-shadow: 0 0 16px rgba(0, 255, 136, 0.2);
+}
+
+.cell:active {
+	transform: scale(0.98);
+}
+
+/* ===================================
+   PIECE
+   =================================== */
+.piece {
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	box-shadow:
+		inset 0 -8px 12px rgba(0, 0, 0, 0.3),
+		inset 0 4px 12px rgba(255, 255, 255, 0.3),
+		0 4px 16px rgba(0, 0, 0, 0.5);
+	position: relative;
+	animation: pieceAppear 0.3s ease-out;
+}
+
+.piece::before {
+	content: '';
+	position: absolute;
+	top: 15%;
+	left: 20%;
+	width: 30%;
+	height: 30%;
+	background: rgba(255, 255, 255, 0.4);
+	border-radius: 50%;
+	filter: blur(8px);
+}
+
+@keyframes pieceAppear {
+	from {
+		transform: scale(0);
+		opacity: 0;
+	}
+
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 768px) {
+	.connect-four-app {
+		padding: 2rem 1rem;
+		margin: 2rem auto;
+	}
+
+	.connect-four-app h2 {
+		font-size: 2rem;
+	}
+
+	.board {
+		grid-template-columns: repeat(7, 50px);
+		grid-template-rows: repeat(6, 50px);
+		gap: 6px;
+		padding: 1rem;
+	}
+
+	.cell {
+		width: 50px;
+		height: 50px;
+	}
+
+	.piece {
+		width: 42px;
+		height: 42px;
+	}
+
+	.game-info {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.game-info h3 {
+		font-size: 1.2rem;
+	}
+
+	.game-info button {
+		width: 100%;
+	}
+}
+
+@media (max-width: 480px) {
+	.connect-four-app {
+		padding: 1.5rem 0.75rem;
+	}
+
+	.connect-four-app h2 {
+		font-size: 1.5rem;
+	}
+
+	.board {
+		grid-template-columns: repeat(7, 42px);
+		grid-template-rows: repeat(6, 42px);
+		gap: 4px;
+		padding: 0.75rem;
+	}
+
+	.cell {
+		width: 42px;
+		height: 42px;
+		border-width: 1px;
+	}
+
+	.piece {
+		width: 36px;
+		height: 36px;
+	}
+
+	.game-info h3 {
+		font-size: 1rem;
+	}
+
+	.game-info button {
+		padding: 0.6rem 1.5rem;
+		font-size: 0.9rem;
+	}
+}
+
+/* ===================================
+   ANIMATIONS
+   =================================== */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* ===================================
+   WINNER CELEBRATION
+   =================================== */
+.game-info h3:contains("Winner") {
+	color: var(--c4-accent);
+	animation: winnerPulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes winnerPulse {
+	from {
+		transform: scale(1);
+		text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+	}
+
+	to {
+		transform: scale(1.05);
+		text-shadow: 0 0 40px rgba(0, 255, 136, 0.8);
+	}
+}
+
+/* ===================================
+   FALLING PIECE ANIMATION
+   =================================== */
+/* The falling piece is handled inline in board.js, 
+   but we can add extra effects here */
+@keyframes bounceIn {
+	0% {
+		transform: scale(0);
+		opacity: 0;
+	}
+
+	50% {
+		transform: scale(1.2);
+	}
+
+	100% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+/* ===================================
+   ACCESSIBILITY
+   =================================== */
+.cell:focus {
+	outline: 3px solid var(--c4-accent);
+	outline-offset: 4px;
+}
+
+.game-info button:focus {
+	outline: 3px solid var(--c4-accent);
+	outline-offset: 4px;
+}
+
+/* ===================================
+   GRID OVERLAY EFFECT
+   =================================== */
+.board::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-image:
+		linear-gradient(rgba(0, 255, 136, 0.02) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 255, 136, 0.02) 1px, transparent 1px);
+	background-size: 20px 20px;
+	pointer-events: none;
+	opacity: 0.5;
+}
+
+/* ===================================
+   LOADING STATE (Optional)
+   =================================== */
+.connect-four-app.loading {
+	opacity: 0.5;
+	pointer-events: none;
+}
